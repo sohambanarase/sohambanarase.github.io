@@ -22,6 +22,7 @@
     (function (d) {
       var t; try { t = localStorage.getItem("theme"); } catch (e) {}
       d.dataset.heat = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "hot" : "cool");
+      if (location.hash === "#quick") d.dataset.view = "quick";
       d.classList.add("js");
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("still");
     })(document.documentElement);
@@ -47,14 +48,36 @@
       <a href="#tools">Tools</a>
       <a href="#hello">Contact</a>
     </nav>
-    <button class="kiln glass" type="button" data-theme-switch aria-label="Switch theme">
-      <span class="kiln-drop" aria-hidden="true"></span>
-    </button>
+    <div class="bar-end">
+      <button class="quick-btn glass" type="button" data-quick>30-second read</button>
+      <button class="kiln glass" type="button" data-theme-switch aria-label="Switch theme">
+        <span class="kiln-drop" aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
 
   <canvas id="glass" aria-hidden="true"></canvas>
 
-  <main id="top">
+  <!-- the whole site in about 30 seconds; share it directly with #quick -->
+  <main class="quick" id="quick" aria-labelledby="quick-title">
+    <div class="quick-intro">
+      <h1 id="quick-title">Soham Banarase</h1>
+      <p>AI engineer. I build AI and data tools that people can see through, trust and act on.</p>
+      <p class="ways">
+        <a class="btn btn-main" href="mailto:sohambanarase1999@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/sohambanarase/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="https://github.com/sohambanarase" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+    <dl>
+      <div><dt>Now</dt><dd><strong>DHL Corporate Audit</strong>, AI Engineer since August 2025. Dash web apps, AI models and LLM workflows for auditors.</dd></div>
+      <div><dt>Proud of</dt><dd><strong>DART</strong>, DHL’s audit reporting tool. Silver Award, DHL Group Finance Awards 2026.</dd></div>
+      <div><dt>Before</dt><dd><strong>Red Bull</strong>, AI Software Engineer, 2025<br><strong>Siemens</strong>, Cloud Software Engineer, 2023 to 2025<br><strong>Evonext Healthcare</strong>, web development, 2022 to 2023</dd></div>
+      <div><dt>Tools</dt><dd>Python, Dash, LLMs, PyTorch, KNIME, React, AWS, Docker</dd></div>
+    </dl>
+  </main>
+
+  <main id="top" class="full-site">
 
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title" class="melt" data-refract aria-label="Data is sand. I make it glass.">
@@ -90,62 +113,27 @@
     </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
-      <h2 class="big" id="work-title">Don’t read about my projects. Play with them.</h2>
-
-      <article class="project p-match">
-        <div class="vitrine glass" id="match" data-state="">
-          <p class="prompt">“<span data-prompt>A red ball on top of a blue box</span>”</p>
-          <div class="photo"><svg viewBox="0 0 400 300" role="img" aria-label="Picture"></svg></div>
-          <div class="controls">
-            <p data-out aria-live="polite">Does the picture match?</p>
-            <div data-ask class="pair"><button class="btn" value="yes" type="button">It matches</button><button class="btn" value="no" type="button">Something’s off</button></div>
-            <button class="btn" data-next type="button" hidden>Next picture</button>
+      <h2 class="big" id="work-title">What I’ve been building</h2>
+      <div class="builds">
+        <article class="build build-lead glass">
+          <div>
+            <h3>DART</h3>
+            <p class="full">DHL Audit Reporting Tool</p>
           </div>
-        </div>
-        <div class="about">
-          <h3>Visio-linguistic analysis of text-to-image AI</h3>
-          <p>Ask an AI for a red ball on a blue box and you may get a blue ball on a red one. I evaluated how closely multi-modal models keep a picture true to its prompt.</p>
-          <p class="made">Made with Python and PyTorch</p>
-          <p class="toy">Spot the slips yourself. These five pictures are drawn for this page, not model output.</p>
-        </div>
-      </article>
-
-      <article class="project p-robot">
-        <div class="vitrine glass" id="robot">
-          <canvas role="img" aria-label="A steerable probe moving through a branching vessel"></canvas>
-          <button data-goal class="pin" type="button" aria-label="Go to point 1">1</button>
-          <button data-goal class="pin" type="button" aria-label="Go to point 2">2</button>
-          <button data-goal class="pin" type="button" aria-label="Go to point 3">3</button>
-          <button data-goal class="pin" type="button" aria-label="Go to point 4">4</button>
-          <p class="readout" data-out aria-live="off"></p>
-        </div>
-        <div class="about">
-          <h3>AI navigation for a surgical robot</h3>
-          <p>In surgery, close enough isn’t. This project used computer vision to help a robot find its way precisely, tested in simulated surgical environments.</p>
-          <p class="made">Made with OpenCV and ROS</p>
-          <p class="toy">Pick a numbered point and watch the probe work out how to get there. It’s a simplified model.</p>
-        </div>
-      </article>
-
-      <article class="project p-trial">
-        <div class="vitrine glass" id="trial">
-          <div class="views" role="group" aria-label="Sort people by">
-            <button class="btn" data-view="all" type="button">Everyone</button>
-            <button class="btn" data-view="site" type="button">By site</button>
-            <button class="btn" data-view="stage" type="button">By stage</button>
-            <button class="btn" data-view="flag" type="button">Who needs a call</button>
+          <div>
+            <p>Audit reports used to be spread across Word files, PDFs and email threads. DART brings writing, reviewing and sharing them into one web app, so auditors spend less time on admin and more on what they found.</p>
+            <p class="award"><i aria-hidden="true"></i><span><strong>Silver Award</strong> at the DHL Group Finance Awards 2026, Employer of Choice category</span></p>
           </div>
-          <div class="plot"><canvas role="img" aria-label="120 dots, one per person, grouped by the selected view"></canvas><span class="tip" data-tip hidden></span></div>
-          <p class="key"><span><i class="k-dot"></i>On track</span><span><i class="k-flag"></i>Missed a visit</span></p>
-          <p class="readout" data-out aria-live="polite"></p>
-        </div>
-        <div class="about">
-          <h3>Clinical trials web app</h3>
-          <p>An award-winning concept for managing trial data securely, with tracking and analytics built in, so nobody has to dig through a spreadsheet.</p>
-          <p class="made">Made with React and Node.js</p>
-          <p class="toy">Sort the crowd and see what shows up. All 120 people here are made up.</p>
-        </div>
-      </article>
+        </article>
+        <article class="build">
+          <h3>More web apps in Dash</h3>
+          <p>I build Python web apps for Corporate Audit. They turn audit data into reports and tools that people actually use.</p>
+        </article>
+        <article class="build">
+          <h3>Training AI</h3>
+          <p>I train classification models and build LLM workflows around real audit cases.</p>
+        </article>
+      </div>
     </section>
 
     <section class="path" id="path" aria-labelledby="path-title">
@@ -159,7 +147,7 @@
             <p class="role">AI Engineer, Data Analytics</p>
             <ul>
               <li>LLM workflows and classification models built for audit cases</li>
-              <li>Interactive Dash apps for audit reporting and analytics</li>
+              <li>DART and other Dash web apps for audit reporting and analytics</li>
               <li>Workflows that turn audit data into tools people use</li>
             </ul>
           </li>
@@ -242,7 +230,7 @@
         </div>
         <div>
           <h3>Honors</h3>
-          <p>Finalist at academic and innovation events, plus hackathon and project achievements in applied AI and analytics.</p>
+          <p>Silver Award at the DHL Group Finance Awards 2026, for DART. Finalist at academic and innovation events, plus hackathon and project achievements in applied AI and analytics.</p>
         </div>
       </div>
     </section>

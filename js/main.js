@@ -3,7 +3,6 @@ import { Glass } from "./glass.js";
 import { Sand } from "./sand.js";
 import { Melt } from "./melt.js";
 import { initDrops } from "./drops.js";
-import { initMatch, initRobot, initTrial } from "./exhibits.js";
 import { initLiquid } from "./liquid.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -20,9 +19,9 @@ let vt = null;
 
 function jump(id) {
   const el = id === "top" ? document.body : document.getElementById(id); if (!el) return;
-  const y = id === "top" ? 0 : (id === "work" || id === "tools" || (still && id === "path") ? el.querySelector("h2").getBoundingClientRect().top - (innerWidth < 760 ? 92 : 118) : el.getBoundingClientRect().top) + scrollY;
+  const y = id === "top" ? 0 : (id === "tools" || (still && id === "path") ? el.querySelector("h2").getBoundingClientRect().top - (innerWidth < 760 ? 92 : 118) : el.getBoundingClientRect().top) + scrollY;
   const go = () => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: "instant" }); };
-  const focus = () => { const f = id === "top" ? $("h1") : el.querySelector("h2") || el; f.tabIndex = -1; f.focus({ preventScroll: true }); f.style.outline = "none"; };
+  const focus = () => { const f = id === "top" ? h1 : el.querySelector("h2") || el; f.tabIndex = -1; f.focus({ preventScroll: true }); f.style.outline = "none"; };
   try { history.pushState(null, "", id === "top" ? location.pathname : `#${id}`); } catch {}
   if (still || !document.startViewTransition || Math.abs(y - scrollY) < innerHeight * 0.9) { lenis ? lenis.scrollTo(y) : go(); focus(); return; }
   transition("jump", () => { go(); tick(performance.now(), true); }).then(focus);
@@ -34,9 +33,29 @@ function transition(kind, fn) {
 }
 addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey) return;
-  e.preventDefault(); jump(a.hash.slice(1));
+  e.preventDefault(); if (isQuick()) { scrollTo(0, 0); return; } jump(a.hash.slice(1));
 });
-addEventListener("popstate", () => { const el = location.hash && document.getElementById(location.hash.slice(1)); const y = el ? el.offsetTop : 0; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: "instant" }); });
+
+/* ---------- the 30-second version: same page, one screen, no motion ---------- */
+const quickBtn = $("[data-quick]"), isQuick = () => root.dataset.view === "quick";
+let backTo = 0;
+const place = (y) => { lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: "instant" }); };
+function setQuick(on, y = 0) {
+  if (on) { backTo = scrollY; root.dataset.view = "quick"; } else delete root.dataset.view;
+  quickBtn.textContent = on ? "Full site" : "30-second read";
+  lenis?.resize();
+  if (!on) { fit(); place(y); tick(performance.now(), true); } else place(0);
+}
+quickBtn.addEventListener("click", () => {
+  const on = !isQuick(), go = () => setQuick(on, on ? 0 : backTo);
+  try { history.pushState(null, "", on ? "#quick" : location.pathname); } catch {}
+  if (still || !document.startViewTransition) go(); else transition("jump", go);
+});
+addEventListener("popstate", () => {
+  const on = location.hash === "#quick"; if (on !== isQuick()) { setQuick(on, backTo); return; }
+  if (on) return;
+  const el = location.hash && document.getElementById(location.hash.slice(1)); place(el ? el.offsetTop : 0);
+});
 
 /* ---------- theme ---------- */
 const sw = $("[data-theme-switch]"), meta = $('meta[name="theme-color"]');
@@ -67,16 +86,13 @@ let glass = null, sand = null;
 try { glass = new Glass($("#glass"), { reduced: still }); root.classList.add("has-glass"); } catch (e) { $("#glass").hidden = true; }
 try { sand = new Sand($("#sand"), { reduced: still }); } catch (e) { $("#sand").hidden = true; }
 const melts = $$("[data-refract]").map((el) => new Melt(el));
-const hero = $(".hero"), h1 = $("h1"), hint = $("[data-melt]"), story = $("#story"), steps = $$(".step");
+const hero = $(".hero"), h1 = $("#hero-title"), hint = $("[data-melt]"), story = $("#story"), steps = $$(".step");
 const path = $("#path"), panes = $$(".pane"), digit = $("[data-digit]"), rail = $(".rail"), globe = $("#globe"), face = $("img", globe);
-const dock = $(".dock"), drop = $(".dock-drop"), links = $$(".dock a"), cases = $$(".vitrine");
+const dock = $(".dock"), drop = $(".dock-drop"), links = $$(".dock a");
 readColors();
 initLiquid($$("[data-liquid]"));
 
-initMatch($("#match"));
 const live = [
-  { el: $("#robot"), it: initRobot($("#robot"), { reduced: still }) },
-  { el: $("#trial"), it: initTrial($("#trial"), { reduced: still }) },
   { el: $("#arena"), it: initDrops($("#arena"), { reduced: still }) },
 ];
 const seen = new IntersectionObserver((es) => es.forEach((e) => { const l = live.find((o) => o.el === e.target); l.on = e.isIntersecting; }), { rootMargin: "80px" });
@@ -159,6 +175,7 @@ function paintBack(x, w, h) {
 /* ---------- layout ---------- */
 let L = {};
 function measure() {
+  if (isQuick()) return;   // nothing to measure while the full site is hidden
   const box = $("#glass").getBoundingClientRect();
   if (glass && (Math.abs(box.width - glass.w) > 1 || Math.abs(box.height - glass.h) > 1)) glass.resize();
   melts.forEach((m) => m.layout());
@@ -178,6 +195,7 @@ function setDrop(a) {
 let last = performance.now(), start = null, la = 0, pathP = 0, lastY = -1, stillFor = 0;
 function tick(now, once) {
   if (!once) { lenis?.raf(now); }
+  if (isQuick()) { last = now; if (!once && !still) requestAnimationFrame(tick); return; }
   const dt = clamp((now - last) / 1000, 0.001, 0.2); if (!once) last = now;
   start ??= now; const t = now / 1000, y = scrollY, { vh, vw } = L, narrow = vw < 760;
   // once scrolling stops, half-finished scenes glide to the nearest finished one
@@ -196,15 +214,6 @@ function tick(now, once) {
   const pp = still ? null : sweep || (ptr.on ? { x: ptr.x, y: ptr.y + y } : null);
   if (y < vh) melts[0].apply(pp, dt);
   if (y > L.hello - vh) melts[1].apply(sweep ? null : pp, dt);
-
-  // cases tip upright as they arrive and lean toward the pointer
-  if (!still) for (const c of cases) {
-    const r = c.parentNode.getBoundingClientRect(); if (r.top > vh * 1.1 || r.bottom < -80) continue;
-    const inn = clamp((r.top - vh * 0.25) / (vh * 0.75)); c.rx = c.rx || 0; c.ry = c.ry || 0;
-    const lean = !touch && ptr.on ? 1 : 0;
-    c.rx += (inn * inn * 26 - lean * ptr.ny * 1.6 - c.rx) * 0.14; c.ry += (lean * ptr.nx * 2.6 - c.ry) * 0.1;
-    c.style.setProperty("--rx", `${c.rx.toFixed(2)}deg`); c.style.setProperty("--ry", `${c.ry.toFixed(2)}deg`);
-  }
 
   // sand
   if (sand && y > L.story - vh && y < L.story + L.storyH) {
@@ -275,13 +284,14 @@ function onResize() {
   // phones fire resize when the URL bar slides away; only the width matters there
   if (touch && innerWidth === rw && Math.abs(innerHeight - rh) < 130) return;
   rw = innerWidth; rh = innerHeight;
-  glass?.resize(); sand?.resize(); live.forEach((l) => l.it.resize()); measure(); if (still) queue();
+  if (!isQuick()) fit(); if (still) queue();
 }
+function fit() { glass?.resize(); sand?.resize(); live.forEach((l) => l.it.resize()); measure(); }
 addEventListener("resize", onResize);
 new ResizeObserver(() => measure()).observe(document.body);
 
 Promise.all([document.fonts.load("900 40px AnybodyCut", "Oh"), document.fonts.load("900 40px Anybody", "Oh"), document.fonts.load("400 16px 'Instrument Sans'", "a")]).catch(() => {}).then(() => {
-  measure(); sand?.resize(); live.forEach((l) => l.it.resize());
+  if (isQuick()) quickBtn.textContent = "Full site"; else fit();
   if (still) { addEventListener("scroll", queue, { passive: true }); queue(); face.addEventListener("load", queue); }
   else requestAnimationFrame(tick);
 });

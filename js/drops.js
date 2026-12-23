@@ -110,5 +110,5 @@ export function initDrops(arena, { reduced }) {
   }
   measure(); scatter();
   drops.forEach((d) => { d.vx = (Math.random() - 0.5) * 520; d.vy = (Math.random() - 0.5) * 420; });
-  return { frame, resize() { const ow = W, oh = H; measure(); if (ow) drops.forEach((d) => { d.x *= W / ow; d.y *= H / oh; }); } };
+  return { frame, resize() { if (!arena.clientWidth) return; const ow = W, oh = H; measure(); if (!ow) scatter(); else drops.forEach((d) => { d.x *= W / ow; d.y *= H / oh; }); } };
 }
