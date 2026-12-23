@@ -1,568 +1,272 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Soham Banarase | AI Engineer</title>
-  <meta name="description" content="Portfolio of Soham Banarase — AI Engineer building intelligent data products, LLM systems, and audit analytics tools." />
-  <link rel="icon" type="image/png" href="favicon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Soham Banarase, AI engineer</title>
+  <meta name="description" content="Soham Banarase is an AI engineer at DHL Corporate Audit. He builds AI and data tools that people can see through, trust and use.">
+  <link rel="canonical" href="https://sohambanarase.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Data is sand. I make it glass.">
+  <meta property="og:description" content="Soham Banarase, AI engineer. AI and data tools people can see through, trust and use.">
+  <meta property="og:url" content="https://sohambanarase.github.io/">
+  <meta property="og:image" content="https://sohambanarase.github.io/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#D3E6E8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: {
-            inter: ["Inter", "sans-serif"]
-          },
-          colors: {
-            ink: "#05070d",
-            soft: "#aeb8d4",
-            text: "#eef3ff",
-            blue: "#7db7ff",
-            cyan: "#66f6ff",
-            violet: "#b892ff",
-            green: "#8dffcb"
-          }
-        }
-      }
-    }
+    // set the theme before first paint so there is no flash
+    (function (d) {
+      var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+      d.dataset.heat = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "hot" : "cool");
+      if (location.hash === "#quick") d.dataset.view = "quick";
+      d.classList.add("js");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("still");
+    })(document.documentElement);
   </script>
-
-  <noscript>
-    <style>
-      #preloader { display: none !important; }
-      body { overflow: auto !important; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-    </style>
-  </noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="js/glass.js">
+  <script type="module" src="js/main.js"></script>
 </head>
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
 
-<body class="is-loading font-inter bg-ink text-text overflow-x-hidden selection:bg-cyan selection:text-ink">
+  <div class="caustics" aria-hidden="true"><i></i><i></i></div>
 
-  <!-- Boot preloader -->
-  <div id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-monogram">SB</div>
-      <div class="preloader-track">
-        <span id="preloader-bar"></span>
-      </div>
-      <div class="preloader-meta">
-        <span id="preloader-status">booting interface</span>
-        <span id="preloader-percent">0%</span>
-      </div>
-    </div>
-  </div>
-
-  <div id="cursor-dot"></div>
-  <div id="cursor-ring"></div>
-  <div id="scroll-progress"></div>
-  <div class="top-blur" aria-hidden="true"></div>
-
-  <div class="fixed inset-0 -z-50 overflow-hidden">
-    <canvas id="constellation-canvas"></canvas>
-    <div class="aurora aurora-one"></div>
-    <div class="aurora aurora-two"></div>
-    <div class="aurora aurora-three"></div>
-    <div class="noise-layer"></div>
-  </div>
-
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-ink/60 backdrop-blur-2xl">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-      <a href="#home" class="group flex items-center gap-3">
-        <span class="grid h-10 w-10 place-items-center rounded-2xl border border-white/15 bg-white/5 text-sm font-black text-cyan shadow-[0_0_30px_rgba(102,246,255,0.15)]">
-          SB
-        </span>
-        <span class="leading-tight">
-          <span class="block text-sm font-bold tracking-wide text-white">Soham Banarase</span>
-          <span class="block text-xs text-soft">AI · Data · Audit Tech</span>
-        </span>
-      </a>
-
-      <div class="hidden items-center gap-7 md:flex">
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#contact">Contact</a>
-      </div>
-
-      <button id="mobile-menu-btn" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 md:hidden" aria-label="Open menu">
-        <span class="material-symbols-outlined">menu</span>
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Soham Banarase, back to top">
+      <span class="bead"><img src="img/soham.webp" alt="" width="640" height="640"></span>
+      <span class="brand-name">Soham Banarase</span>
+    </a>
+    <nav class="dock glass" data-liquid aria-label="Main">
+      <span class="dock-drop" aria-hidden="true"></span>
+      <a href="#work">Work</a>
+      <a href="#path">Path</a>
+      <a href="#tools">Tools</a>
+      <a href="#hello">Contact</a>
+    </nav>
+    <div class="bar-end">
+      <button class="quick-btn glass" type="button" data-quick>30-second read</button>
+      <button class="kiln glass" type="button" data-theme-switch aria-label="Switch theme">
+        <span class="kiln-drop" aria-hidden="true"></span>
       </button>
     </div>
+  </header>
 
-    <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink/95 px-5 py-4 md:hidden">
-      <a class="mobile-link" href="#about">About</a>
-      <a class="mobile-link" href="#experience">Experience</a>
-      <a class="mobile-link" href="#projects">Projects</a>
-      <a class="mobile-link" href="#skills">Skills</a>
-      <a class="mobile-link" href="#contact">Contact</a>
+  <canvas id="glass" aria-hidden="true"></canvas>
+
+  <!-- the whole site in about 30 seconds; share it directly with #quick -->
+  <main class="quick" id="quick" aria-labelledby="quick-title">
+    <div class="quick-intro">
+      <h1 id="quick-title">Soham Banarase</h1>
+      <p>AI engineer. I build AI and data tools that people can see through, trust and act on.</p>
+      <p class="ways">
+        <a class="btn btn-main" href="mailto:sohambanarase1999@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/sohambanarase/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="https://github.com/sohambanarase" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
     </div>
-  </nav>
-
-  <main>
-
-    <section id="home" class="relative min-h-screen px-5 pt-28 md:px-8">
-      <div class="mx-auto grid min-h-[calc(100vh-7rem)] max-w-7xl items-center gap-14 py-12 lg:grid-cols-[1.02fr_0.98fr]">
-
-        <div id="hero-copy" data-parallax="-0.05">
-          <div class="reveal relative z-10">
-            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-soft backdrop-blur-xl">
-              <span class="relative flex h-2.5 w-2.5">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green opacity-70"></span>
-                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-green"></span>
-              </span>
-              Building intelligent systems for real-world decisions
-            </div>
-
-            <h1 class="max-w-5xl text-5xl font-black tracking-[-0.06em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
-              I turn complex data into
-              <span class="gradient-text" id="decode-text">intelligent, useful systems.</span>
-            </h1>
-
-            <p class="mt-7 max-w-2xl text-lg leading-8 text-soft md:text-xl">
-              I’m Soham Banarase — an AI Engineer working in Internal Audit Data Analytics at DHL, with a background in
-              artificial intelligence, cloud-native software, and user-focused data products. I build tools that make
-              AI and data easier to understand, trust, and act on.
-            </p>
-
-            <div class="mt-9 flex flex-col gap-4 sm:flex-row">
-              <a href="#projects" class="magnetic-btn primary-btn">
-                View Featured Work
-                <span class="material-symbols-outlined text-[19px]">arrow_downward</span>
-              </a>
-
-              <a href="mailto:sohambanarase1999@gmail.com" class="magnetic-btn secondary-btn">
-                Let’s Connect
-                <span class="material-symbols-outlined text-[19px]">north_east</span>
-              </a>
-            </div>
-
-            <div class="mt-10 grid max-w-2xl grid-cols-3 gap-3">
-              <div class="metric-card">
-                <span class="metric-value">LLMs</span>
-                <span class="metric-label">AI Engineering</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-value">ML</span>
-                <span class="metric-label">Modeling</span>
-              </div>
-              <div class="metric-card">
-                <span class="metric-value">Dash</span>
-                <span class="metric-label">Web Apps</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div data-parallax="0.08">
-          <div class="hero-stage reveal reveal-delay-2">
-
-            <div class="hero-aura"></div>
-            <div class="hero-orbit hero-orbit-one"></div>
-            <div class="hero-orbit hero-orbit-two"></div>
-            <div class="hero-orbit hero-orbit-three"></div>
-
-            <div class="avatar-zone tilt-card">
-              <div class="avatar-platform-glow"></div>
-
-              <img src="me.png" alt="Soham Banarase" class="hero-avatar" />
-
-              <span class="hero-chip chip-python">Python</span>
-              <span class="hero-chip chip-knime">KNIME</span>
-              <span class="hero-chip chip-llm">LLMs</span>
-              <span class="hero-chip chip-dash">Dash</span>
-              <span class="hero-chip chip-cloud">Cloud</span>
-            </div>
-
-            <div class="signal-card tilt-card">
-              <p class="signal-kicker">Portfolio Signal</p>
-
-              <div class="signal-header-row">
-                <h2>AI Engineer</h2>
-                <span class="signal-badge">Data × AI</span>
-              </div>
-
-              <p>
-                LLM systems, machine learning, automation, and audit technology — shaped into usable products.
-              </p>
-
-              <div class="signal-list">
-                <div>
-                  <span>AI System Design</span>
-                  <strong data-count="94">0%</strong>
-                </div>
-                <div class="signal-bar">
-                  <span data-w="94%"></span>
-                </div>
-
-                <div>
-                  <span>Automation Thinking</span>
-                  <strong data-count="89">0%</strong>
-                </div>
-                <div class="signal-bar">
-                  <span data-w="89%"></span>
-                </div>
-
-                <div>
-                  <span>Product Mindset</span>
-                  <strong data-count="92">0%</strong>
-                </div>
-                <div class="signal-bar">
-                  <span data-w="92%"></span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-      <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
-        <span class="scroll-mouse"><span></span></span>
-        <span class="scroll-cue-label">Scroll to explore</span>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>AI Engineering ✦ LLM Systems ✦ Machine Learning ✦ Audit Analytics ✦ Dash Applications ✦ Computer Vision ✦ Cloud-Native AI ✦ Automation ✦&nbsp;</span>
-        <span>AI Engineering ✦ LLM Systems ✦ Machine Learning ✦ Audit Analytics ✦ Dash Applications ✦ Computer Vision ✦ Cloud-Native AI ✦ Automation ✦&nbsp;</span>
-      </div>
-    </div>
-
-    <section id="about" class="section-shell">
-      <div class="section-heading reveal">
-        <p class="eyebrow">About</p>
-        <h2>Not just models — decision systems.</h2>
-      </div>
-
-      <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div class="glass-card reveal">
-          <p class="text-lg leading-8 text-soft">
-            What I love about AI is that it is never really only about models. It is about asking sharper questions,
-            finding patterns that matter, and giving people confidence to make better decisions.
-          </p>
-          <p class="mt-5 text-lg leading-8 text-soft">
-            My work sits at the intersection of artificial intelligence, data analytics, cloud technologies, and internal audit.
-            I enjoy building practical systems: tools that are technically strong, visually clean, and easy for non-technical
-            users to actually use.
-          </p>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div class="feature-card reveal reveal-delay-1">
-            <span class="material-symbols-outlined">psychology</span>
-            <h3>AI-first thinking</h3>
-            <p>LLMs, classification, computer vision, and intelligent workflow design.</p>
-          </div>
-
-          <div class="feature-card reveal reveal-delay-2">
-            <span class="material-symbols-outlined">analytics</span>
-            <h3>Analytics that explain</h3>
-            <p>Reports, dashboards, and patterns that help people understand what is happening.</p>
-          </div>
-
-          <div class="feature-card reveal reveal-delay-3">
-            <span class="material-symbols-outlined">deployed_code</span>
-            <h3>Builder mindset</h3>
-            <p>Dash, React, backend services, automation pipelines, and product-style delivery.</p>
-          </div>
-
-          <div class="feature-card reveal reveal-delay-4">
-            <span class="material-symbols-outlined">groups</span>
-            <h3>User-centered delivery</h3>
-            <p>Interfaces and workflows designed for adoption, not just technical completeness.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="section-shell">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Experience</p>
-        <h2>A career path across AI, cloud, web apps, and audit analytics.</h2>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-line"><span class="timeline-line-progress"></span></div>
-
-        <article class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card tilt-card">
-            <p class="date">August 2025 — Present</p>
-            <h3>AI Engineer · Data Analytics</h3>
-            <h4>DHL Corporate Audit</h4>
-            <ul>
-              <li>Building AI/ML-powered tools — LLM workflows and classification models — for audit use cases.</li>
-              <li>Developing interactive Dash applications for audit reporting and analytics.</li>
-              <li>Designing workflows that convert audit data into usable tools and insights.</li>
-              <li>Combining AI engineering, automation, and stakeholder-friendly UX.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card tilt-card">
-            <p class="date">April 2025</p>
-            <h3>AI Software Engineer</h3>
-            <h4>Red Bull</h4>
-            <ul>
-              <li>Worked on AI software engineering tasks in a fast-moving technical environment.</li>
-              <li>Applied engineering thinking to intelligent systems and software workflows.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card tilt-card">
-            <p class="date">September 2023 — April 2025</p>
-            <h3>Cloud Software Engineer — AI & Data Mesh</h3>
-            <h4>Siemens</h4>
-            <ul>
-              <li>Worked on LLM-powered API generation within a data mesh context.</li>
-              <li>Developed cloud-native AI solutions for process automation and data-driven workflows.</li>
-              <li>Contributed across backend services, frontend interfaces, and scalable integration design.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card tilt-card">
-            <p class="date">April 2022 — January 2023</p>
-            <h3>Web Application Development</h3>
-            <h4>Evonext Healthcare</h4>
-            <ul>
-              <li>Built responsive React-based web applications.</li>
-              <li>Developed backend APIs using Java and MySQL.</li>
-              <li>Improved frontend reliability, usability, and cross-browser behavior.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card tilt-card">
-            <p class="date">June 2021</p>
-            <h3>Engineering Intern</h3>
-            <h4>KPMG</h4>
-            <ul>
-              <li>Completed a data analytics simulation focused on customer targeting.</li>
-              <li>Assessed data quality and prepared analysis-ready datasets.</li>
-              <li>Created dashboard-style visual communication for findings.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card tilt-card">
-            <p class="date">July 2020 — August 2020</p>
-            <h3>Web/App Development Intern</h3>
-            <h4>TRIOCLUST</h4>
-            <ul>
-              <li>Built full-stack web applications using React, Node.js, and Express.js.</li>
-              <li>Worked with CMS, DNS, hosting, and SEO-related tasks.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" class="section-shell">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Featured Projects</p>
-        <h2>Selected work with a focus on intelligence, interaction, and impact.</h2>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card tilt-card reveal">
-          <div class="project-visual visual-one">
-            <span class="material-symbols-outlined">auto_awesome</span>
-          </div>
-          <div class="project-content">
-            <p class="project-type">AI Research</p>
-            <h3>Visio-Linguistic Analysis of Text-to-Image AI</h3>
-            <p>Evaluation of multi-modal AI models, focusing on alignment between text prompts and generated image outputs.</p>
-            <div class="tag-row">
-              <span>Python</span>
-              <span>PyTorch</span>
-              <span>Evaluation</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card tilt-card reveal reveal-delay-1">
-          <div class="project-visual visual-two">
-            <span class="material-symbols-outlined">precision_manufacturing</span>
-          </div>
-          <div class="project-content">
-            <p class="project-type">Robotics & Vision</p>
-            <h3>AI-Based Navigation of Surgical Robot</h3>
-            <p>Intelligent navigation approach using computer vision for robotic precision in simulated surgical environments.</p>
-            <div class="tag-row">
-              <span>OpenCV</span>
-              <span>ROS</span>
-              <span>Vision</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card tilt-card reveal reveal-delay-2">
-          <div class="project-visual visual-three">
-            <span class="material-symbols-outlined">monitoring</span>
-          </div>
-          <div class="project-content">
-            <p class="project-type">Full-Stack App</p>
-            <h3>Clinical Trials Web Application</h3>
-            <p>Award-winning web application concept for securely managing clinical trial data with analytics and tracking.</p>
-            <div class="tag-row">
-              <span>React</span>
-              <span>Node.js</span>
-              <span>Dashboards</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills" class="section-shell">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Digital Skills</p>
-        <h2>A practical mix of AI engineering, analytics, and product thinking.</h2>
-      </div>
-
-      <div class="skills-orbit reveal">
-        <div class="skill-cluster">
-          <h3>AI & ML</h3>
-          <div>
-            <span>LLMs</span>
-            <span>Computer Vision</span>
-            <span>PyTorch</span>
-            <span>Classification</span>
-          </div>
-        </div>
-
-        <div class="skill-cluster">
-          <h3>Data Analytics</h3>
-          <div>
-            <span>Python</span>
-            <span>Pandas</span>
-            <span>KNIME</span>
-            <span>Dash</span>
-          </div>
-        </div>
-
-        <div class="skill-cluster">
-          <h3>Cloud & Engineering</h3>
-          <div>
-            <span>AWS</span>
-            <span>Docker</span>
-            <span>APIs</span>
-            <span>Data Mesh</span>
-          </div>
-        </div>
-
-        <div class="skill-cluster">
-          <h3>Frontend & UX</h3>
-          <div>
-            <span>React</span>
-            <span>JavaScript</span>
-            <span>Responsive UI</span>
-            <span>Product Design</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-shell">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Credentials</p>
-        <h2>Certifications, honors, and learning signals.</h2>
-      </div>
-
-      <div class="grid gap-6 lg:grid-cols-2">
-        <div class="glass-card reveal">
-          <h3 class="card-title">
-            <span class="material-symbols-outlined">workspace_premium</span>
-            Certifications
-          </h3>
-          <ul class="clean-list">
-            <li>Android & Firebase ML Kit in Java</li>
-            <li>TCS Certified in Communication Skills</li>
-            <li>Microsoft AI Classroom Series</li>
-          </ul>
-        </div>
-
-        <div class="glass-card reveal reveal-delay-1">
-          <h3 class="card-title">
-            <span class="material-symbols-outlined">emoji_events</span>
-            Honors & Awards
-          </h3>
-          <ul class="clean-list">
-            <li>Finalist recognition in academic and innovation-focused events</li>
-            <li>Hackathon and project-based achievement experience</li>
-            <li>Consistent focus on AI, analytics, and applied problem solving</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
+    <dl>
+      <div><dt>Now</dt><dd><strong>DHL Corporate Audit</strong>, AI Engineer since August 2025. I build Dash web apps, fine-tune LLMs and classifiers, and deploy apps on Kubernetes.</dd></div>
+      <div><dt>Proud of</dt><dd><strong>DART</strong>, which moves DHL’s audit reports out of Word files and email into one web app. Silver Award, DHL Group Finance Awards 2026.</dd></div>
+      <div><dt>Before</dt><dd><strong>Red Bull</strong>, 2025. AI Software Engineer.<br><strong>Siemens</strong>, 2023 to 2025. LLMs that generate APIs, and cloud-native AI.<br><strong>Evonext Healthcare</strong>, 2022 to 2023. React web apps, 40% fewer frontend errors.</dd></div>
+      <div><dt>Projects</dt><dd><strong>Clinical trials web app</strong>, Smart India Hackathon finalist. Also AI navigation for a surgical robot, and research on text-to-image AI.</dd></div>
+      <div><dt>Studied</dt><dd><strong>M.Sc. Artificial Intelligence</strong>, FAU Erlangen-Nürnberg.<br>B.E. Computer Science, Sipna College, Amravati.</dd></div>
+      <div><dt>Tools</dt><dd>Python, Dash, LLMs, PyTorch, KNIME, React, Azure, Docker, Kubernetes</dd></div>
+    </dl>
   </main>
 
-  <footer id="contact" class="relative border-t border-white/10 px-5 py-16 md:px-8">
-    <div class="mx-auto max-w-7xl">
-      <div class="footer-card reveal">
+  <main id="top" class="full-site">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="melt" data-refract aria-label="Data is sand. I make it glass.">
+        <span class="line" aria-hidden="true"><span class="part">Data</span> <span class="part">is sand.</span></span>
+        <span class="line" aria-hidden="true"><span class="part">I make</span> <span class="part">it glass.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="who"><strong>Soham Banarase</strong><br>AI engineer at DHL Corporate Audit</p>
+        <p class="pitch">I build AI and data tools that people can see through, trust and act on. Before DHL: Red&nbsp;Bull, Siemens and Evonext Healthcare.</p>
+        <p class="hero-go"><a class="btn btn-main" href="#work">See the work</a></p>
+      </div>
+      <button class="hint" type="button" data-melt>Press and hold the glass</button>
+    </section>
+
+    <section class="story" id="story" aria-label="How I work">
+      <div class="story-stage">
+        <canvas id="sand" aria-hidden="true"></canvas>
+        <div class="steps">
+          <article class="step glass is-on">
+            <h2>It starts as sand</h2>
+            <p>Thousands of rows. Files that don’t agree with each other. Somewhere in there is the one thing that matters.</p>
+          </article>
+          <article class="step glass">
+            <h2>Then I turn up the heat</h2>
+            <p>I start with a sharper question. Then language models, classifiers and automation go to work until the pattern shows.</p>
+          </article>
+          <article class="step glass">
+            <h2>Then someone says it</h2>
+            <p>The job isn’t done when the model works. It’s done when the person using it says, “Oh, I get it.”</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 class="big" id="work-title">What I’ve been building</h2>
+      <div class="builds">
+        <article class="build build-lead glass">
+          <div>
+            <h3>DART</h3>
+            <p class="full">DHL Audit Reporting Tool</p>
+          </div>
+          <div>
+            <p>Audit reports used to be spread across Word files, PDFs and email threads. DART brings writing, reviewing and sharing them into one web app, so auditors spend less time on admin and more on what they found.</p>
+            <p class="award"><i aria-hidden="true"></i><span><strong>Silver Award</strong> at the DHL Group Finance Awards 2026, Employer of Choice category</span></p>
+          </div>
+        </article>
+        <div class="build-col">
+          <article class="build">
+            <h3>More web apps in Dash</h3>
+            <p>I build Python web apps for Corporate Audit. They turn audit data into reports and tools that people actually use.</p>
+          </article>
+          <article class="build">
+            <h3>Training AI</h3>
+            <p>I fine-tune LLMs and classifier models that help auditors sort cases and make decisions.</p>
+          </article>
+        </div>
+        <article class="build">
+          <h3>Earlier projects</h3>
+          <ul class="earlier">
+            <li><strong>Clinical trials web app.</strong> Finalist at the Smart India Hackathon, often called the world’s biggest hackathon. Keeps trial data secure, with live analytics and patient tracking. React, Node.js.</li>
+            <li><strong>AI navigation for a surgical robot.</strong> Computer vision that helps a robot move precisely on its own, tested in simulated surgery. OpenCV, ROS.</li>
+            <li><strong>Visio-linguistic analysis of text-to-image AI.</strong> Measuring how closely AI images match the prompts behind them. Python, PyTorch.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="path" id="path" aria-labelledby="path-title">
+      <div class="path-stage">
+        <h2 id="path-title">Look through the years</h2>
+        <p class="year" aria-hidden="true"><b>2</b><b>0</b><b>2</b><b data-digit>5</b></p>
+        <ol class="panes">
+          <li class="pane glass" data-year="2025">
+            <p class="when">August 2025 to now</p>
+            <h3>DHL Corporate Audit</h3>
+            <p class="role">AI Engineer, Data Analytics</p>
+            <ul>
+              <li>Fine-tuning LLMs and classifier models for audit classification and decisions</li>
+              <li>DART and other Dash web apps for audit reporting and analytics</li>
+              <li>Deploying and running apps on Kubernetes</li>
+              <li>Automated data pipelines and workflows in KNIME</li>
+            </ul>
+          </li>
+          <li class="pane glass" data-year="2025">
+            <p class="when">April 2025</p>
+            <h3>Red Bull</h3>
+            <p class="role">AI Software Engineer</p>
+            <ul>
+              <li>AI software engineering in a fast-moving technical environment</li>
+              <li>Engineering thinking applied to intelligent systems and software workflows</li>
+            </ul>
+          </li>
+          <li class="pane glass" data-year="2023">
+            <p class="when">September 2023 to April 2025</p>
+            <h3>Siemens</h3>
+            <p class="role">Cloud Software Engineer, AI and Data Mesh</p>
+            <ul>
+              <li>Optimized LLMs to generate APIs inside a data mesh</li>
+              <li>Cloud-native AI for process automation and data-driven workflows</li>
+              <li>Led full-stack integration, from backend services to the user interface</li>
+            </ul>
+          </li>
+          <li class="pane glass" data-year="2022">
+            <p class="when">April 2022 to January 2023</p>
+            <h3>Evonext Healthcare</h3>
+            <p class="role">Web Application Development</p>
+            <ul>
+              <li>A cross-browser React web app that cut frontend errors by 40%</li>
+              <li>Secure, scalable backend APIs in Java and MySQL</li>
+              <li>Responsive interfaces that are easier to use and access</li>
+            </ul>
+          </li>
+          <li class="pane glass" data-year="2021">
+            <p class="when">June 2021</p>
+            <h3>KPMG</h3>
+            <p class="role">Engineering Intern</p>
+            <ul>
+              <li>A data analytics simulation on customer targeting</li>
+              <li>Data quality checks and analysis-ready datasets</li>
+              <li>Dashboard-style visuals to explain the findings</li>
+            </ul>
+          </li>
+          <li class="pane glass" data-year="2020">
+            <p class="when">July to August 2020</p>
+            <h3>Trioclust</h3>
+            <p class="role">Web and App Development Intern</p>
+            <ul>
+              <li>Full-stack web apps with React, Node.js and Express</li>
+              <li>CMS, DNS, hosting and SEO</li>
+            </ul>
+          </li>
+        </ol>
+        <div class="rail" role="group" aria-label="Jump to a job"></div>
+      </div>
+    </section>
+
+    <section class="tools" id="tools" aria-labelledby="tools-title">
+      <div class="tools-head">
+        <h2 class="big" id="tools-title">Tools I reach for. Go on, throw one.</h2>
+        <div class="groups" role="group" aria-label="Warm up a group">
+          <button class="btn" data-group-btn="ai" aria-pressed="false" type="button">AI and ML</button>
+          <button class="btn" data-group-btn="data" aria-pressed="false" type="button">Data</button>
+          <button class="btn" data-group-btn="cloud" aria-pressed="false" type="button">Cloud and engineering</button>
+          <button class="btn" data-group-btn="ui" aria-pressed="false" type="button">Frontend and UX</button>
+          <button class="quiet" data-sound aria-pressed="false" type="button">Turn sound on</button>
+        </div>
+      </div>
+      <div class="arena" id="arena">
+        <ul>
+          <li data-g="ai"><span>LLMs</span></li><li data-g="data"><span>Python</span></li><li data-g="cloud"><span>Azure</span></li><li data-g="ui"><span>React</span></li>
+          <li data-g="ai"><span>Computer Vision</span></li><li data-g="data"><span>Pandas</span></li><li data-g="cloud"><span>Docker</span></li><li data-g="ui"><span>JavaScript</span></li>
+          <li data-g="ai"><span>PyTorch</span></li><li data-g="data"><span>KNIME</span></li><li data-g="cloud"><span>APIs</span></li><li data-g="ui"><span>Product Design</span></li>
+          <li data-g="ai"><span>Classification</span></li><li data-g="data"><span>Dash</span></li><li data-g="cloud"><span>Data Mesh</span></li><li data-g="ui"><span>Responsive UI</span></li>
+          <li data-g="cloud"><span>Kubernetes</span></li>
+        </ul>
+      </div>
+      <div class="also">
         <div>
-          <p class="eyebrow">Contact</p>
-          <h2 class="mt-3 max-w-2xl text-4xl font-black tracking-[-0.04em] text-white md:text-6xl">
-            Let’s build something clear, useful, and intelligent.
-          </h2>
-          <p class="mt-5 max-w-2xl text-lg leading-8 text-soft">
-            If you want to talk about AI systems, data products, analytics dashboards, or interesting ideas,
-            feel free to reach out.
-          </p>
+          <h3>Education</h3>
+          <p>M.Sc. Artificial Intelligence, FAU Erlangen-Nürnberg, 2022 to 2025.<br>B.E. Computer Science, Sipna College of Engineering and Technology, Amravati, 2017 to 2021.</p>
         </div>
-
-        <div class="footer-links">
-          <a href="mailto:sohambanarase1999@gmail.com" class="footer-link">
-            <span class="material-symbols-outlined">mail</span>
-            sohambanarase1999@gmail.com
-          </a>
-
-          <a href="https://www.linkedin.com/in/sohambanarase/" target="_blank" rel="noopener noreferrer" class="footer-link">
-            <span class="material-symbols-outlined">work</span>
-            LinkedIn
-          </a>
-
-          <a href="https://github.com/sohambanarase" target="_blank" rel="noopener noreferrer" class="footer-link">
-            <span class="material-symbols-outlined">code</span>
-            GitHub
-          </a>
+        <div>
+          <h3>Certifications</h3>
+          <p>Android and Firebase ML Kit in Java. TCS certified in Communication Skills. Microsoft AI Classroom Series.</p>
+        </div>
+        <div>
+          <h3>Honors</h3>
+          <p>Silver Award at the DHL Group Finance Awards 2026, for DART. Finalist at the Smart India Hackathon, often called the world’s biggest hackathon, and at other academic and innovation events.</p>
         </div>
       </div>
+    </section>
 
-      <div class="mt-10 flex flex-col justify-between gap-4 text-sm text-soft md:flex-row">
-        <p>© 2026 Soham Banarase. Built with AI, motion, and digital precision.</p>
-        <a href="#home" class="hover:text-cyan">Back to top ↑</a>
+    <section class="hello" id="hello" aria-labelledby="hello-title">
+      <h2 id="hello-title" class="melt" data-refract aria-label="Got sand?"><span class="line" aria-hidden="true"><span class="part">Got</span> <span class="part">sand?</span></span></h2>
+      <div class="globe" id="globe"><img src="img/soham.webp" alt="Cartoon of Soham winking with a thumbs up" width="640" height="640" loading="lazy"></div>
+      <div class="hello-copy">
+        <p>A messy dataset, an AI idea, or just a hello. Bring it over.</p>
+        <p class="ways">
+          <a class="btn btn-main" href="mailto:sohambanarase1999@gmail.com">Email me</a>
+          <button class="btn" type="button" data-copy="sohambanarase1999@gmail.com">Copy address</button>
+          <a class="btn" href="https://www.linkedin.com/in/sohambanarase/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/sohambanarase" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
       </div>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
+      <footer><p>© 2026 Soham Banarase</p><p>Every bend in the glass is drawn live in your browser.</p></footer>
+    </section>
+  </main>
 </body>
 </html>
