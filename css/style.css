@@ -155,12 +155,15 @@ html:not(.has-glass) .hint, .still .hint { display: none; }
 }
 
 /* ---------- work ---------- */
-.work { min-height: 100svh; padding: 118px var(--pad) 40px; display: flex; flex-direction: column; justify-content: center; }
-.builds { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4.5vh, 52px) clamp(28px, 6vw, 110px); margin-top: clamp(28px, 5vh, 56px); }
-.build h3 { font: 820 clamp(1.6rem, 2.6vw, 2.5rem)/1.02 var(--display); font-stretch: 84%; margin-bottom: .4em; }
-.build p { max-width: 50ch; }
-.build-lead { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 90px); align-items: center; padding: clamp(24px, 3vw, 46px); border-radius: 48px 48px 48px 14px; }
-.build-lead h3 { font: 900 clamp(5rem, 13vw, 13rem)/.76 var(--display); font-stretch: 78%; margin: .06em 0 .1em; }
+.work { min-height: 100svh; padding: 100px var(--pad) 32px; display: flex; flex-direction: column; justify-content: center; }
+.builds { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 3.6vh, 44px) clamp(28px, 6vw, 110px); margin-top: clamp(20px, 3.4vh, 44px); }
+.work .big { font-size: clamp(2.4rem, min(6vw, 10svh), 6rem); }
+.build h3 { font: 820 clamp(1.5rem, 2.2vw, 2.2rem)/1.02 var(--display); font-stretch: 84%; margin-bottom: .4em; }
+.build p, .earlier { max-width: 54ch; }
+.build-col { display: grid; gap: clamp(20px, 3vh, 34px); align-content: start; }
+.earlier { display: grid; gap: .7em; line-height: 1.45; }
+.build-lead { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 90px); align-items: center; padding: clamp(20px, min(2.6vw, 3.6vh), 42px) clamp(24px, 3vw, 46px); border-radius: 48px 48px 48px 14px; }
+.build-lead h3 { font: 900 clamp(5rem, min(11vw, 21svh), 12rem)/.76 var(--display); font-stretch: 78%; margin: .06em 0 .1em; }
 .build-lead .full { font-weight: 600; }
 .award { display: flex; align-items: center; gap: .8em; margin-top: 1.1em; }
 /* a drop of silver */
@@ -216,7 +219,7 @@ html:not(.js) .arena, .arena.is-static { height: auto; margin-inline: 0; }
 html:not(.js) .arena ul, .arena.is-static ul { display: flex; flex-wrap: wrap; gap: 10px; }
 html:not(.js) .arena li, .arena.is-static li { position: relative; width: auto !important; height: auto !important; padding: .8em 1em; border-radius: 24px; font-size: 1.1rem !important; touch-action: auto; cursor: default; }
 .arena.is-static li::after { border-radius: 24px; }
-.also { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(24px, 6vw, 110px); max-width: 1100px; margin-top: 40px; }
+.also { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 5vw, 80px); margin-top: 40px; }
 .also h3 { font: 800 1.45rem/1.1 var(--display); font-stretch: 86%; margin-bottom: .4em; }
 .also p { max-width: 48ch; }
 
@@ -243,7 +246,7 @@ footer { position: relative; z-index: 6; display: flex; flex-wrap: wrap; justify
 .quick h1 { font: 900 clamp(3.6rem, 8.6vw, 9rem)/.84 var(--display); font-stretch: 72%; margin-bottom: .28em; }
 .quick-intro > p:nth-of-type(1) { font-size: 1.22em; max-width: 30ch; }
 .quick dl { margin: 0; }
-.quick dl > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); padding: 1.15em 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+.quick dl > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); padding: .8em 0; line-height: 1.5; border-top: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); }
 .quick dl > div:first-child { border-top: 0; }
 .quick dt { font: 800 1.15em/1.35 var(--display); font-stretch: 86%; }
 .quick dd { margin: 0; max-width: 50ch; }
@@ -267,6 +270,7 @@ footer { position: relative; z-index: 6; display: flex; flex-wrap: wrap; justify
   .brand-name { display: none; }
   .work { padding: 84px var(--pad) 92px; }
   .work .big { font-size: min(11vw, 5.4svh); }
+  .build-col { gap: 18px; }
   .builds { gap: 18px; margin-top: 18px; } .build h3 { font-size: 1.5rem; margin-bottom: .25em; } .build p { line-height: 1.42; }
   .build-lead { margin-inline: calc(8px - var(--pad)); padding: 18px calc(var(--pad) - 8px) 20px; border-radius: 34px; gap: 8px; }
   .build-lead h3 { font-size: 21vw; font-stretch: 100%; margin-bottom: .08em; } .award { margin-top: .8em; }
