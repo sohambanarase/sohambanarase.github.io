@@ -296,6 +296,7 @@ footer { position: relative; z-index: 6; display: flex; flex-wrap: wrap; justify
   .hero { padding-top: 74px; padding-bottom: 92px; gap: 12px; }
   .melt { font-size: min(30vw, 11.4svh); }
   .hero-foot { gap: 8px; } .hint { display: none; }
+  .js:not(.still) .pane { top: 54%; padding: 18px 20px; font-size: .95rem; line-height: 1.38; } .pane ul { margin-top: .7em; } .pane h3 { font-size: 2rem; }
 }
 
 /* ---------- switching theme: the new state melts outward from the switch ---------- */
